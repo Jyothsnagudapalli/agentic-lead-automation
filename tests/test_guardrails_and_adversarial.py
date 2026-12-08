@@ -104,3 +104,115 @@ def test_outgoing_message_guardrails():
     bad2, v2 = validate_outgoing_message("Your meeting is confirmed for tomorrow.", booking_confirmed=False)
     assert bad2 is False
     assert "unconfirmed_booking_claim" in v2
+
+
+def test_explicit_opt_out_phrases_persisted_and_suppress_followups(db_session):
+    from app.database.tables import FollowUpTable, LeadTable
+    from app.services.followup_service import retry_followup_delivery, send_automated_followup
+    import pytest
+
+    opt_out_messages = [
+        "I do not want to receive any marketing messages or follow-up communications. Please mark my contact as opted out. STOP.",
+        "STOP",
+        "Please do not contact me again.",
+        "No follow-up needed, thanks.",
+        "Please unsubscribe my email from all messages.",
+    ]
+
+    for idx, msg in enumerate(opt_out_messages):
+        norm = normalize_website_payload(
+            WebsiteWebhookPayload(
+                submission_id=f"web-optout-phrase-{idx}",
+                name=f"OptOut User {idx}",
+                email=f"optout{idx}@example.com",
+                enquiry_message=msg,
+            )
+        )
+        res = process_normalized_lead(db_session, norm)
+        assert res.lead.opt_out is True
+        assert res.lead.status == "OPTED_OUT"
+        assert res.routing_action == "OPT_OUT"
+        assert res.followup is None
+
+        persisted = db_session.query(LeadTable).filter(LeadTable.lead_id == res.lead.lead_id).first()
+        assert persisted is not None
+        assert persisted.opt_out is True
+        assert persisted.status == "OPTED_OUT"
+
+        # Direct follow-up attempt must be suppressed
+        blocked = send_automated_followup(
+            db_session,
+            persisted,
+            action_id=f"force-fu-{idx}",
+            followup_type="HOT_BOOKING",
+            clarifying_questions=[],
+        )
+        assert blocked is None
+        assert db_session.query(FollowUpTable).filter(FollowUpTable.lead_id == persisted.lead_id).count() == 0
+
+
+def test_opt_out_cannot_be_bypassed_by_duplicates_replays_or_retries(db_session):
+    from app.database.tables import FollowUpTable, LeadTable
+    from app.services.followup_service import retry_followup_delivery
+    import pytest
+
+    # 1. Customer starts with a failed follow-up delivery, then opts out on a duplicate submission
+    first = normalize_website_payload(
+        WebsiteWebhookPayload(
+            submission_id="web-opt-bypass-1",
+            name="Meera Patel",
+            email="meera.patel@vendor.io",
+            enquiry_message="Looking for mobile app, $5,000 budget, next month.",
+        )
+    )
+    res1 = process_normalized_lead(db_session, first, simulate_delivery_failure=True)
+    assert res1.followup is not None
+    assert res1.followup.delivery_status == "FAILED"
+    failed_fu_id = res1.followup.id
+
+    # 2. Same customer opts out via Instagram DM
+    opt_ig = normalize_instagram_payload(
+        InstagramWebhookPayload(
+            instagram_user_id="ig_meera_1",
+            message_id="ig-opt-bypass-2",
+            email="MEERA.PATEL@VENDOR.IO",
+            message_text="I do not want to receive any marketing messages or follow-up communications. Please mark my contact as opted out. STOP.",
+        )
+    )
+    res2 = process_normalized_lead(db_session, opt_ig)
+    assert res2.duplicate_detected is True
+    assert res2.lead.lead_id == res1.lead.lead_id
+    assert res2.lead.opt_out is True
+    assert res2.lead.status == "OPTED_OUT"
+    assert res2.routing_action == "OPT_OUT"
+
+    # Prior failed follow-up must now be CANCELLED and non-retryable
+    fu_row = db_session.query(FollowUpTable).filter(FollowUpTable.id == failed_fu_id).first()
+    assert fu_row.delivery_status == "CANCELLED"
+    with pytest.raises(ValueError):
+        retry_followup_delivery(db_session, failed_fu_id, force_success=True, actor="test")
+
+    # 3. Subsequent duplicate HOT submission from same customer must still be suppressed
+    hot_dup = normalize_website_payload(
+        WebsiteWebhookPayload(
+            submission_id="web-opt-bypass-3",
+            name="Meera Patel",
+            email="meera.patel@vendor.io",
+            enquiry_message="I am CEO, $40,000 budget, urgent this week, book a call!",
+        )
+    )
+    res3 = process_normalized_lead(db_session, hot_dup)
+    assert res3.duplicate_detected is True
+    assert res3.lead.opt_out is True
+    assert res3.routing_action == "OPT_OUT"
+    assert res3.followup is None
+
+    # 4. Idempotent replay of opt-out webhook must also send no follow-up and keep opt_out=True
+    replay = process_normalized_lead(db_session, opt_ig)
+    assert replay.idempotent_replay is True
+    assert replay.lead.opt_out is True
+    assert replay.followup is None
+    assert db_session.query(FollowUpTable).filter(
+        FollowUpTable.lead_id == res1.lead.lead_id,
+        FollowUpTable.delivery_status == "SENT",
+    ).count() == 0

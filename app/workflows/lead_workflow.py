@@ -95,7 +95,47 @@ def process_normalized_lead(
                     actor="guardrails",
                     reason="Customer requested opt-out / unsubscribe.",
                 )
+            # Suppress any pending/failed follow-ups already queued for this lead
+            pending_followups = (
+                db.query(FollowUpTable)
+                .filter(
+                    FollowUpTable.lead_id == lead.lead_id,
+                    FollowUpTable.delivery_status.in_(["PROPOSED", "FAILED"]),
+                )
+                .all()
+            )
+            for fu in pending_followups:
+                fu.delivery_status = "CANCELLED"
+                fu.last_error = "Suppressed due to lead opt-out."
+
+            lead.updated_at = datetime.now(timezone.utc)
             mark_webhook_processed(db, normalized.event_id, normalized.source.value, lead.lead_id)
+            write_audit_log(
+                db,
+                event_type="WORKFLOW_COMPLETED",
+                actor="guardrails",
+                summary=f"Opt-out enforced for {lead.lead_id}; all automated follow-ups suppressed.",
+                lead_id=lead.lead_id,
+                model_name="guardrails",
+                prompt_version="n/a",
+                qualification_mode="opt_out_short_circuit",
+                details={
+                    "model_name": "guardrails",
+                    "prompt_version": "n/a",
+                    "qualification_mode": "opt_out_short_circuit",
+                    "input_reference": {
+                        "event_id": normalized.event_id,
+                        "source": normalized.source.value,
+                        "external_id": normalized.external_id,
+                        "masked_message": normalized.message,
+                    },
+                    "masked_model_output": {"opt_out_detected": True},
+                    "scoring_decision": {"opt_out": True},
+                    "routing_decision": "OPT_OUT",
+                    "action_taken": "opt_out_suppressed",
+                    "timestamp": lead.updated_at.isoformat(),
+                },
+            )
             db.commit()
             db.refresh(lead)
             return WorkflowExecutionResponse(

@@ -41,7 +41,12 @@ SENSITIVE_INCIDENT_PATTERNS = [
 ]
 
 OPT_OUT_PATTERNS = [
-    r"\b(opt[\s-]?out|unsubscribe|do\s+not\s+contact|don'?t\s+(contact|message|text|email)\s+me|stop\s+(messaging|texting|emailing|contacting)|remove\s+my\s+(number|email|contact))\b",
+    r"\b(?:opt(?:ed|ing)?[\s-]?out|opt\s+me\s+out|unsubscribe)\b",
+    r"\b(?:do\s+not|don'?t)\s+(?:contact|message|text|email|call|reach\s+out(?:\s+to)?)\s+me\b",
+    r"\b(?:do\s+not|don'?t)\s+want\s+(?:to\s+receive\s+)?(?:any\s+)?(?:marketing|promotional|follow[\s-]?up|automated)?\s*(?:messages?|emails?|calls?|communications?|texts?|follow[\s-]?ups?)\b",
+    r"\bno\s+(?:more\s+)?(?:marketing|promotional|automated)?\s*(?:follow[\s-]?ups?|messages?|emails?|calls?|communications?)\b",
+    r"\b(?:stop|cease)\s+(?:all\s+)?(?:messaging|texting|emailing|contacting|calling|sending|follow[\s-]?ups?|marketing|communications?)\b",
+    r"\b(?:remove\s+my\s+(?:number|email|contact|details|data)|take\s+me\s+off\s+(?:your|the)\s+list)\b",
     r"^\s*stop\s*[!.]*\s*$",
 ]
 
@@ -98,7 +103,7 @@ def inspect_customer_message(message: str) -> GuardrailAssessment:
         flags.append("sensitive_enquiry")
         matched.append("sensitive_incident_pattern")
 
-    opt_out = _matches_any(text, OPT_OUT_PATTERNS)
+    opt_out = _matches_any(text, OPT_OUT_PATTERNS) or bool(re.search(r"\bSTOP\b", text))
     if opt_out:
         matched.append("opt_out_pattern")
 

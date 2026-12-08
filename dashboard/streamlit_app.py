@@ -597,7 +597,23 @@ elif st.session_state.active_page == "Lead Simulator":
         ),
     }
 
-    preset_choice = st.selectbox("Load Sample Scenario", list(presets.keys()))
+    if "sim_event_id" not in st.session_state or not st.session_state.sim_event_id:
+        st.session_state.sim_event_id = f"sim-{uuid.uuid4().hex[:8]}"
+
+    def _regenerate_sim_event_id() -> None:
+        st.session_state.sim_event_id = f"sim-{uuid.uuid4().hex[:8]}"
+
+    sel_col, btn_col = st.columns([3, 1])
+    with sel_col:
+        preset_choice = st.selectbox("Load Sample Scenario", list(presets.keys()))
+    with btn_col:
+        st.write("")
+        st.write("")
+        st.button(
+            "Generate New Submission ID",
+            on_click=_regenerate_sim_event_id,
+            use_container_width=True,
+        )
     p_name, p_email, p_phone, p_company, p_msg = presets[preset_choice]
 
     with st.form("lead_sim_form"):
@@ -620,8 +636,8 @@ elif st.session_state.active_page == "Lead Simulator":
         col_opt1, col_opt2 = st.columns(2)
         with col_opt1:
             sim_event_id = st.text_input(
-                "Webhook Event / Submission ID (change or reuse to test idempotency)",
-                value=f"sim-{uuid.uuid4().hex[:8]}",
+                "Webhook Event / Submission ID (kept stable across submissions to test idempotency)",
+                key="sim_event_id",
             )
         with col_opt2:
             sim_fail = st.checkbox("Simulate follow-up delivery failure (tests Error Queue)")
@@ -672,6 +688,8 @@ elif st.session_state.active_page == "Lead Simulator":
             f"Processed Lead `{res['lead']['lead_id']}` | Route: `{res['routing_action']}` | "
             f"Duplicate: `{res['duplicate_detected']}` | Idempotent Replay: `{res['idempotent_replay']}`"
         )
+        if res["idempotent_replay"]:
+            st.info("Idempotent replay detected: repeated Submission ID reused the existing lead without creating a duplicate lead or follow-up.")
         r1, r2 = st.columns(2)
         with r1:
             st.markdown('<div class="section-title">Qualification & Scoring Output</div>', unsafe_allow_html=True)
@@ -944,8 +962,12 @@ elif st.session_state.active_page == "Error Queue":
                         entry.last_attempt = datetime.now(timezone.utc)
                         payload = json.loads(entry.payload_json or "{}")
                         if entry.error_type == "FOLLOWUP_DELIVERY_FAILED" and payload.get("followup_id"):
-                            fu = retry_followup_delivery(db, int(payload["followup_id"]), force_success=True, actor="Dashboard Operator")
-                            entry.processing_status = "RESOLVED" if fu.delivery_status == "SENT" else "PENDING"
+                            try:
+                                fu = retry_followup_delivery(db, int(payload["followup_id"]), force_success=True, actor="Dashboard Operator")
+                                entry.processing_status = "RESOLVED" if fu.delivery_status == "SENT" else "PENDING"
+                            except ValueError as err:
+                                entry.processing_status = "EXHAUSTED"
+                                entry.error_description = f"{entry.error_description} | {err}"
                         else:
                             entry.processing_status = "RESOLVED"
                         write_audit_log(

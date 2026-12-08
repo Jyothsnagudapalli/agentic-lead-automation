@@ -289,6 +289,10 @@ def api_retry_error_task(
         if followup:
             if followup.delivery_status == "SENT":
                 entry.processing_status = "RESOLVED"
+            elif followup.lead and followup.lead.opt_out:
+                followup.delivery_status = "CANCELLED"
+                followup.last_error = "Suppressed due to lead opt-out."
+                entry.processing_status = "EXHAUSTED"
             else:
                 updated_fu = retry_followup_delivery(
                     db,

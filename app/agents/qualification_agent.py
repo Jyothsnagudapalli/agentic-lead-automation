@@ -616,19 +616,11 @@ def qualify_lead(
 
 
 def test_gemini_connection() -> dict[str, Any]:
-    """Run a live diagnostic qualification test against Gemini if configured."""
+    """Run a live diagnostic qualification test against Gemini if configured, or return fallback diagnostics."""
     from datetime import datetime, timezone
     from app.models.schemas import LeadSource
 
     settings = get_settings()
-    if not settings.active_api_key:
-        return {
-            "success": False,
-            "mode": "deterministic_fallback",
-            "reason": settings.llm_status_reason,
-            "result": None,
-        }
-
     probe = NormalizedLeadInput(
         source=LeadSource.WEBSITE,
         external_id="diagnostic-probe",
@@ -639,6 +631,19 @@ def test_gemini_connection() -> dict[str, Any]:
         message="I am CTO at Acme Corp. Need AI workflow automation this month with $20k budget.",
         timestamp=datetime.now(timezone.utc),
     )
+
+    if not settings.active_api_key:
+        fallback_res = qualify_lead(probe, prompt_version=settings.prompt_version, force_fallback=True)
+        return {
+            "success": False,
+            "mode": "deterministic_fallback",
+            "reason": settings.llm_status_reason,
+            "latency_ms": fallback_res.latency_ms,
+            "estimated_tokens": 0,
+            "estimated_cost_usd": 0.0,
+            "extraction": fallback_res.extraction.model_dump(),
+        }
+
     result = qualify_lead(probe, prompt_version=settings.prompt_version, force_fallback=False)
     return {
         "success": result.mode == "gemini",

@@ -83,3 +83,10 @@ def test_fastapi_webhooks_crm_review_error_and_settings(client):
     settings = client.get("/api/settings").json()
     assert "gemini_api_key" not in settings
     assert "gemini_model" in settings
+
+    # 7. Gemini connection diagnostic endpoint works cleanly in fallback mode when unset
+    probe_res = client.post("/api/settings/test-gemini")
+    assert probe_res.status_code == 200
+    probe_json = probe_res.json()
+    assert "mode" in probe_json
+    assert "extraction" in probe_json

@@ -1,5 +1,6 @@
 """LeadFlow AI — Professional Light-Theme CRM & Operations Dashboard."""
 
+import importlib
 import json
 import sys
 import uuid
@@ -11,11 +12,26 @@ import pandas as pd
 import streamlit as st
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+_root_str = str(PROJECT_ROOT)
+if _root_str in sys.path:
+    sys.path.remove(_root_str)
+sys.path.insert(0, _root_str)
 
-from app.agents.qualification_agent import test_gemini_connection
-from app.config import get_settings, reload_settings
+
+def _import_with_reload(module_name: str, required_attrs: tuple[str, ...]):
+    """Import module and reload if stale in sys.modules (e.g., during Streamlit hot-reload)."""
+    mod = importlib.import_module(module_name)
+    if any(not hasattr(mod, attr) for attr in required_attrs):
+        mod = importlib.reload(mod)
+    return mod
+
+
+_config_mod = _import_with_reload("app.config", ("get_settings", "reload_settings"))
+get_settings = _config_mod.get_settings
+reload_settings = _config_mod.reload_settings
+
+_qual_mod = _import_with_reload("app.agents.qualification_agent", ("test_gemini_connection", "qualify_lead"))
+test_gemini_connection = _qual_mod.test_gemini_connection
 from app.database.db import SessionLocal, init_db
 from app.database.tables import ErrorQueueTable, FollowUpTable, LeadTable
 from app.models.schemas import (
@@ -978,7 +994,12 @@ elif st.session_state.active_page == "Settings":
             )
             st.json(probe_res["extraction"])
         else:
-            st.error(f"Gemini test did not complete via live API (mode={probe_res['mode']}): {probe_res['reason']}")
+            st.warning(
+                f"Live Gemini API not active (mode={probe_res['mode']}): {probe_res['reason']} "
+                f"Showing deterministic fallback diagnostic output ({probe_res.get('latency_ms', 0)} ms):"
+            )
+            if probe_res.get("extraction"):
+                st.json(probe_res["extraction"])
 
     c1, c2 = st.columns(2)
     with c1:

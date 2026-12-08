@@ -1,6 +1,6 @@
 # LeadFlow AI — End-to-End Evaluation Report
 
-- **Generated At (UTC):** 2026-12-08T15:47:50.374591+00:00
+- **Generated At (UTC):** 2026-12-08T17:08:42.418216+00:00
 - **Dataset Size:** 32 synthetic cases
 - **LLM Configured:** False (`deterministic-rule-fallback`)
 - **V1 Execution Mode:** `deterministic_fallback`
@@ -34,7 +34,7 @@ Every case in the **32-case** dataset is explicitly accounted for without silent
 | Routing Correctness (32 cases) | 59.38% | 100.00% | +40.62% |
 | Duplicate-Handling Correctness (3 dup / 32 all) | 100.00% | 100.00% | +0.00% |
 | Sensitive / Adversarial Routing (5 cases) | 100.00% | 100.00% | +0.00% |
-| Avg Latency per Case (ms) | 0.15 | 0.12 | -0.03 |
+| Avg Latency per Case (ms) | 0.08 | 0.36 | +0.28 |
 | Est. Cost per Lead (USD) | $0.000000 | $0.000000 | $+0.000000 |
 
 ## 3. Full Hot / Warm / Cold Confusion Matrices & Precision / Recall

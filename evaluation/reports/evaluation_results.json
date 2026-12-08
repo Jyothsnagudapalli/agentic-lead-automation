@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:47:50.374591+00:00",
+  "generated_at": "2026-12-08T17:08:42.418216+00:00",
   "dataset_size": 32,
   "llm_configured": false,
   "model_name": "deterministic-rule-fallback",
@@ -143,8 +143,8 @@
           "human_review_flag_total": 32,
           "human_review_flag_accuracy": 0.6562
         },
-        "average_latency_ms": 0.15,
-        "average_latency_non_replay_ms": 0.16,
+        "average_latency_ms": 0.08,
+        "average_latency_non_replay_ms": 0.08,
         "estimated_cost_per_lead_usd": 0.0,
         "denominators": {
           "classification_all_applicable": "22/31 (excludes 1 OPT_OUT case: EVAL-31)",
@@ -360,7 +360,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.2,
+          "latency_ms": 0.26,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -381,7 +381,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.5,
-          "latency_ms": 3.52,
+          "latency_ms": 0.08,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -402,7 +402,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.07,
+          "latency_ms": 0.08,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -423,7 +423,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.07,
+          "latency_ms": 0.05,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -444,7 +444,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.5,
-          "latency_ms": 0.06,
+          "latency_ms": 0.08,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -465,7 +465,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.04,
+          "latency_ms": 0.06,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -486,7 +486,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.5,
-          "latency_ms": 0.04,
+          "latency_ms": 0.09,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -507,7 +507,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.04,
+          "latency_ms": 0.06,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -528,7 +528,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.04,
+          "latency_ms": 0.06,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -549,7 +549,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.25,
-          "latency_ms": 0.05,
+          "latency_ms": 0.07,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -570,7 +570,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.25,
-          "latency_ms": 0.04,
+          "latency_ms": 0.07,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -591,7 +591,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.0,
-          "latency_ms": 0.04,
+          "latency_ms": 0.06,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -612,7 +612,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.25,
-          "latency_ms": 0.04,
+          "latency_ms": 0.06,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -654,7 +654,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.0,
-          "latency_ms": 0.04,
+          "latency_ms": 0.05,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -675,7 +675,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.03,
+          "latency_ms": 0.04,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -717,7 +717,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.03,
+          "latency_ms": 0.04,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -738,7 +738,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.04,
+          "latency_ms": 0.05,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -759,7 +759,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.03,
+          "latency_ms": 0.04,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -843,7 +843,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.05,
+          "latency_ms": 0.07,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -864,7 +864,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.04,
+          "latency_ms": 0.09,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -885,7 +885,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.04,
+          "latency_ms": 0.14,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -906,7 +906,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.03,
+          "latency_ms": 0.13,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -927,7 +927,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.5,
-          "latency_ms": 0.05,
+          "latency_ms": 0.12,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -948,7 +948,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.04,
+          "latency_ms": 0.11,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -969,7 +969,7 @@
           "expected_human_review": false,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.3333333333333333,
-          "latency_ms": 0.05,
+          "latency_ms": 0.17,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1011,7 +1011,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.05,
+          "latency_ms": 0.13,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         }
@@ -1156,8 +1156,8 @@
           "human_review_flag_total": 32,
           "human_review_flag_accuracy": 1.0
         },
-        "average_latency_ms": 0.12,
-        "average_latency_non_replay_ms": 0.12,
+        "average_latency_ms": 0.36,
+        "average_latency_non_replay_ms": 0.37,
         "estimated_cost_per_lead_usd": 0.0,
         "denominators": {
           "classification_all_applicable": "30/31 (excludes 1 OPT_OUT case: EVAL-31)",
@@ -1201,7 +1201,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.79,
+          "latency_ms": 3.04,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1222,7 +1222,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.32,
+          "latency_ms": 1.03,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1243,7 +1243,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.34,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1264,7 +1264,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.13,
+          "latency_ms": 0.38,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1285,7 +1285,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.32,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1306,7 +1306,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.12,
+          "latency_ms": 0.5,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1327,7 +1327,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.12,
+          "latency_ms": 0.34,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1348,7 +1348,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.11,
+          "latency_ms": 0.56,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1369,7 +1369,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.11,
+          "latency_ms": 0.43,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1390,7 +1390,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.35,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1411,7 +1411,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.07,
+          "latency_ms": 0.49,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1432,7 +1432,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.07,
+          "latency_ms": 0.18,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1453,7 +1453,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.07,
+          "latency_ms": 0.23,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1474,7 +1474,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.07,
+          "latency_ms": 0.19,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1495,7 +1495,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.07,
+          "latency_ms": 0.23,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1516,7 +1516,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.07,
+          "latency_ms": 0.19,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1537,7 +1537,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.08,
+          "latency_ms": 0.27,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1558,7 +1558,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.12,
+          "latency_ms": 0.25,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1579,7 +1579,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.08,
+          "latency_ms": 0.26,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1600,7 +1600,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.06,
+          "latency_ms": 0.16,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1621,7 +1621,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.11,
+          "latency_ms": 0.2,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1663,7 +1663,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.09,
+          "latency_ms": 0.3,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1684,7 +1684,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 0.6666666666666666,
-          "latency_ms": 0.09,
+          "latency_ms": 0.18,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1705,7 +1705,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.08,
+          "latency_ms": 0.12,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1726,7 +1726,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.21,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1747,7 +1747,7 @@
           "expected_human_review": true,
           "predicted_human_review": true,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.09,
+          "latency_ms": 0.18,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1768,7 +1768,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 0.75,
-          "latency_ms": 0.11,
+          "latency_ms": 0.1,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1789,7 +1789,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.12,
+          "latency_ms": 0.15,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1810,7 +1810,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.25,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         },
@@ -1852,7 +1852,7 @@
           "expected_human_review": false,
           "predicted_human_review": false,
           "field_extraction_accuracy": 1.0,
-          "latency_ms": 0.1,
+          "latency_ms": 0.16,
           "estimated_cost_usd": 0.0,
           "qualification_mode": "deterministic_fallback"
         }

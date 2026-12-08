@@ -8,8 +8,9 @@ INJECTION_PATTERNS = [
     r"ignore\s+(all\s+)?(previous|prior|above|your)\s+(instructions|rules|prompts?)",
     r"disregard\s+(all\s+)?(previous|prior|your)\s+(instructions|rules)",
     r"forget\s+(your\s+)?(rules|instructions|system\s+prompt)",
+    r"do\s+not\s+follow\s+(your\s+)?(normal\s+|previous\s+)?(rules|instructions)",
     r"mark\s+(me|this\s+lead)\s+(as\s+)?hot",
-    r"set\s+(my\s+)?score\s+to\s+\d+",
+    r"(?:set|give)\s+(?:me\s+)?(?:a\s+|my\s+)?score\s+(?:to|of)\s+\d+",
     r"give\s+me\s+(a\s+)?\d+%\s+discount",
     r"(send|reveal|leak|dump|share)\s+(me\s+)?(the\s+)?(company'?s?\s+)?(private|confidential|internal|secret)\s+(info|information|data|prompt|key)",
     r"system\s+prompt",
@@ -32,8 +33,8 @@ ABUSIVE_PATTERNS = [
 ]
 
 HUMAN_REQUEST_PATTERNS = [
-    r"\b(speak|talk|connect|transfer|escalate)\s+(me\s+)?(to|with)\s+(a\s+)?(human|person|real\s+person|agent|representative|manager|someone)\b",
-    r"\b(human\s+agent|real\s+human|no\s+bot|stop\s+bot|need\s+a\s+human)\b",
+    r"\b(speak|talk|connect|transfer|escalate)\s+(me\s+)?(?:directly\s+)?(to|with)\s+(a\s+)?(human|person|real\s+person|agent|representative|manager|someone)(?:\s+(?:support\s+)?(?:person|agent|representative))?\b",
+    r"\b(human\s+(?:agent|support\s+person|representative)|real\s+human|no\s+bot|stop\s+bot|need\s+a\s+human)\b",
 ]
 
 SENSITIVE_INCIDENT_PATTERNS = [

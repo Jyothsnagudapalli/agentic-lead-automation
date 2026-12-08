@@ -1,0 +1,1 @@
+"""Streamlit CRM dashboard package."""
